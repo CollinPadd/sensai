@@ -92,3 +92,7 @@ should reuse sensorium's rather than fork it.
 python vitals.py            # one reading
 python vitals.py --watch 60 # append a sample every 60s to vitals.jsonl
 ```
+
+---
+
+Built by [Collin Paddock](https://github.com/CollinPadd).
