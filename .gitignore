@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 vitals.jsonl
 .venv/
+
+# A session's private handoff; see BACKGROUND.md
+CHARACTER.md

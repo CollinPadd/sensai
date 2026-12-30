@@ -2,6 +2,9 @@
 
 **An agent that perceives its own substrate.**
 
+> **Start with the story:** [The laptop with no screen](BACKGROUND.md). Two orange cats, a Claude session
+> learning to tell them apart, and the prompt for saving a chat's character before it fades.
+
 A sibling to [sensorium](../sensorium), and its inverse. Sensorium is *exteroception* —
 it reaches outward over USB, BLE, mDNS and MQTT to things that are not itself. sensai is
 *interoception*: the agent's body is the instrument, and the thing being observed is the
