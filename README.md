@@ -72,6 +72,11 @@ primitives:
 
 ## What it can't read yet
 
+> **Where this came from:** a Claude session running on an ASUS Zenbook laptop for the
+> [animal listener](https://github.com/CollinPadd/animal-listener-log) project. Claude
+> checked what it could read about the laptop it was running on. Battery, processor speed,
+> memory and disk health all worked, but the processor temperature came back empty.
+
 Many Windows PCs don't let ordinary programs read the processor's temperature, and the
 standard Windows tools don't report fan speed. Those are two of the most useful signals
 in the tables above.
