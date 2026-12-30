@@ -70,17 +70,26 @@ primitives:
   in the last reading; it is in the fold.
 - **Capability requests** — see below.
 
-## The first capability request writes itself
+## What it can't read yet
 
-Probing this machine, the ACPI thermal zone interface returned **nothing**. Battery,
-clock, memory and disk health are all readable; die temperature is not.
+Many Windows PCs don't let ordinary programs read the processor's temperature, and the
+standard Windows tools don't report fan speed. Those are two of the most useful signals
+in the tables above.
 
-So an agent running here cannot perceive the single variable most of the table above
-depends on. Its first honest act is not an inference — it is to ask a person for a sense
-it does not have: elevated access, a vendor driver, or a $15 USB thermal probe taped to
-the chassis. That is sensorium's capability-acquisition loop pointed inward, and the fact
-that it arose from a real failed probe rather than from a design meeting is the reason
-this project is worth building.
+`vitals.py` doesn't guess or quietly skip them. It lists each missing reading, why it is
+missing, and what would provide it:
+
+| Reading | Often available? | If it's missing |
+|---|---|---|
+| Processor speed and load, free memory, basic disk health | Yes | |
+| Battery charge | On laptops | |
+| Processor temperature | Often not | Run as administrator, use the chip maker's software, or attach a USB temperature probe |
+| SSD wear | Often not | Use `smartctl`, or run as administrator |
+| Fan speed | No | Use the PC maker's software or a tool such as LibreHardwareMonitor |
+
+The plan is for the agent to turn that list into requests: tell its owner what it can't
+sense and ask for the access or hardware it needs. [sensorium](https://github.com/CollinPadd/sensorium)
+is built around the same idea for outside devices. That part isn't written here yet.
 
 ## Status
 
